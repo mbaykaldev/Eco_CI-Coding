@@ -1,0 +1,34 @@
+import time
+
+
+# Verimsiz Yöntem: Liste içinde doğrusal arama O(n)
+def verimsiz_arama(veri_boyutu, aranan_adet):
+    veri_listesi = list(range(veri_boyutu))
+    bulunan = 0
+    for i in range(aranan_adet):
+        if i in veri_listesi:
+            bulunan += 1
+    return bulunan
+
+
+# Optimize Yöntem: Küme (Hash Table) içinde arama O(1)
+def verimli_arama(veri_boyutu, aranan_adet):
+    veri_kumesi = set(range(veri_boyutu))
+    bulunan = 0
+    for i in range(aranan_adet):
+        if i in veri_kumesi:
+            bulunan += 1
+    return bulunan
+
+
+if __name__ == "__main__":
+  N = 100_000
+  M = 20_000
+
+  t1 = time.time()
+  sonuc1 = verimsiz_arama(N, M)
+  print(f"Verimsiz arama bitti: {sonuc1} bulundu ({time.time() - t1:.2f} sn)")
+
+  t2 = time.time()
+  sonuc2 = verimli_arama(N, M)
+  print(f"Verimli arama bitti: {sonuc2} bulundu ({time.time() - t2:.4f} sn)")
