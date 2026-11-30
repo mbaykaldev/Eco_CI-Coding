@@ -1,11 +1,1 @@
-from codecarbon import EmissionsTracker
 
-tracker = EmissionsTracker()
-tracker.start()
-
-# Ölçmek istediğiniz Python kodunu buraya yazın
-veri_listesi = list(range(100_000))
-bulunan = sum(1 for i in range(20_000) if i in veri_listesi)
-
-emisyon = tracker.stop()
-print(f"Tüketilen tahmini karbon emisyonu: {emisyon:.6f} kg CO2")
